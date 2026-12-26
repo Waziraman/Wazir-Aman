@@ -50,7 +50,7 @@ Then visit `http://localhost:8000`.
 
 ## Contact
 
-- **Email:** waziraman321@gmail.com
+- **Email:** waziramann@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/wazir-aman/
 - **GitHub:** https://github.com/Waziraman
 - **Location:** Islamabad, Pakistan
