@@ -11,7 +11,7 @@
   <meta name="author" content="Wazir Aman">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://your-domain.com/">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#181a24">
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
@@ -38,31 +38,40 @@
       "https://www.linkedin.com/in/wazir-aman/"
     ],
     "knowsLanguage": ["English", "Urdu", "Khowar", "Pashto"],
-    "knowsAbout": ["Python", "JavaScript", "FastAPI", "PostgreSQL", "HTML5", "CSS3", "Tailwind CSS", "DaisyUI", "Machine Learning", "Deep Learning", "LLMs", "RAG", "Agentic AI", "MCP"]
+    "knowsAbout": ["Python", "JavaScript", "C++", "FastAPI", "PostgreSQL", "HTML5", "CSS3", "Tailwind CSS", "DaisyUI", "Machine Learning", "Deep Learning", "LLMs", "RAG", "Agentic AI", "MCP"]
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,600..800;1,9..144,0..100,600..800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
   <div class="scroll-progress" id="progress"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="navbar" id="navbar">
-    <a href="#home" class="logo" aria-label="Wazir Aman home">WA<span>.</span></a>
+    <a href="#home" class="logo" aria-label="Wazir Aman home">
+      <span class="logo-slot">
+        <span class="logo-mark">
+          <img src="image.jpeg" alt="Wazir Aman" class="logo-avatar">
+        </span>
+      </span>
+      <span class="logo-text">WA<span class="logo-dot">.</span></span>
+    </a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
 
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#home">Home</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <a href="#home" class="active">Home</a>
       <a href="#services">Services</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
@@ -71,54 +80,60 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" data-tip="Light theme ☀️">
+        <span class="theme-icon" id="themeIcon" aria-hidden="true">☀️</span>
+      </button>
+
+      <a href="#contact" class="nav-status magnetic" data-tip="Open for work ✨">
+        <span class="status-dot" aria-hidden="true"></span>
+        Available now
+      </a>
+    </div>
   </header>
 
   <main id="main">
 
     <!-- Hero -->
-    <section id="home" class="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hero-slides">
-          <div class="hero-slide slide-1"></div>
-          <div class="hero-slide slide-2"></div>
-          <div class="hero-slide slide-3"></div>
-        </div>
-        <div class="hero-scrim"></div>
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-        <div class="grid-lines"></div>
-      </div>
-
-      <div class="hero-content">
-        <div class="photo-wrap">
-          <div class="photo-ring"></div>
-          <img class="photo" src="image.jpeg" alt="Wazir Aman, Forward Deployed Engineer and Full Stack Developer"
-               onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
-          <span class="initials" aria-hidden="true">WA</span>
+    <div id="home" class="hero-wrap">
+      <section class="hero" id="heroFrame">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide slide-1"></div>
+            <div class="hero-slide slide-2"></div>
+            <div class="hero-slide slide-3"></div>
+          </div>
+          <div class="hero-scrim"></div>
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="grid-lines"></div>
         </div>
 
-        <p class="eyebrow">Hello, I'm</p>
-        <h1 class="title">Wazir <span class="gradient-text">Aman</span></h1>
+        <div class="hero-content">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1 class="title" id="heroTitle" aria-label="Wazir Aman">Wazir <span class="gradient-text">Aman</span></h1>
 
-        <p class="roles-line">
-          <span class="roles" aria-live="polite">
-            <span>Forward Deployed Engineer</span>
-            <span>Full Stack Developer</span>
-            <span>Computer Science Graduate</span>
-          </span>
-        </p>
+          <p class="roles-line">
+            <span class="roles" aria-live="polite">
+              <span>Forward Deployed Engineer</span>
+              <span>Full Stack Developer</span>
+              <span>Computer Science Graduate</span>
+            </span>
+          </p>
 
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="#contact" class="btn btn-ghost">Let's Connect</a>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary magnetic" data-tip="Explore Projects 🚀">View My Work</a>
+            <a href="#contact" class="btn btn-ghost magnetic" data-tip="Say Hi 👋">Let's Connect</a>
+          </div>
         </div>
-      </div>
 
-      <a href="#services" class="scroll-hint" aria-label="Scroll down">
-        <span></span>
-      </a>
-    </section>
+        <a href="#services" class="scroll-hint" aria-label="Scroll down" data-cursor="Scroll">
+          <span></span>
+        </a>
+      </section>
+    </div>
 
     <!-- Services -->
     <section id="services" class="section reveal">
@@ -127,7 +142,7 @@
         <h2>How I Can Help You</h2>
 
         <div class="service-grid">
-          <article class="service-card">
+          <article class="service-card spotlight-card">
             <span class="service-num">01</span>
             <h3>Portfolio Website Development</h3>
             <ul class="service-list">
@@ -137,7 +152,7 @@
             </ul>
           </article>
 
-          <article class="service-card">
+          <article class="service-card spotlight-card">
             <span class="service-num">02</span>
             <h3>Business Website Development</h3>
             <ul class="service-list">
@@ -147,7 +162,7 @@
             </ul>
           </article>
 
-          <article class="service-card">
+          <article class="service-card spotlight-card">
             <span class="service-num">03</span>
             <h3>Full-Stack Web Development</h3>
             <ul class="service-list">
@@ -158,7 +173,7 @@
             </ul>
           </article>
 
-          <article class="service-card">
+          <article class="service-card spotlight-card">
             <span class="service-num">04</span>
             <h3>AI-Powered Application Development</h3>
             <ul class="service-list">
@@ -168,7 +183,7 @@
             </ul>
           </article>
 
-          <article class="service-card">
+          <article class="service-card spotlight-card">
             <span class="service-num">05</span>
             <h3>Backend &amp; Database Development</h3>
             <ul class="service-list">
@@ -188,7 +203,7 @@
         <h2>What I work with</h2>
 
         <div class="skills-categories">
-          <article class="skill-category">
+          <article class="skill-category spotlight-card">
             <div class="skill-cat-header">
               <span class="skill-icon" aria-hidden="true">💻</span>
               <h3>Programming Languages</h3>
@@ -200,7 +215,7 @@
             </ul>
           </article>
 
-          <article class="skill-category">
+          <article class="skill-category spotlight-card">
             <div class="skill-cat-header">
               <span class="skill-icon" aria-hidden="true">🎨</span>
               <h3>Frontend Development</h3>
@@ -213,7 +228,7 @@
             </ul>
           </article>
 
-          <article class="skill-category">
+          <article class="skill-category spotlight-card">
             <div class="skill-cat-header">
               <span class="skill-icon" aria-hidden="true">⚡</span>
               <h3>Backend Development</h3>
@@ -226,7 +241,7 @@
             </ul>
           </article>
 
-          <article class="skill-category">
+          <article class="skill-category spotlight-card">
             <div class="skill-cat-header">
               <span class="skill-icon" aria-hidden="true">🗄️</span>
               <h3>Database Management</h3>
@@ -239,7 +254,7 @@
             </ul>
           </article>
 
-          <article class="skill-category">
+          <article class="skill-category spotlight-card">
             <div class="skill-cat-header">
               <span class="skill-icon" aria-hidden="true">🤖</span>
               <h3>Artificial Intelligence &amp; Machine Learning</h3>
@@ -255,7 +270,7 @@
             </ul>
           </article>
 
-          <article class="skill-category">
+          <article class="skill-category spotlight-card">
             <div class="skill-cat-header">
               <span class="skill-icon" aria-hidden="true">🛠️</span>
               <h3>Tools &amp; Development Environment</h3>
@@ -276,152 +291,201 @@
     <!-- Featured Projects -->
     <section id="projects" class="section reveal">
       <div class="container">
-        <p class="eyebrow">03 · Featured Projects</p>
-        <h2>Projects &amp; practical work</h2>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · Featured Projects</p>
+            <h2>Projects &amp; practical work</h2>
+          </div>
 
-        <div class="project-grid">
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; ML</button>
+            <button type="button" class="filter-btn" data-filter="data" role="tab" aria-selected="false">Data Viz</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
           <!-- 1 -->
-          <article class="project-card">
-            <div class="project-top">
+          <article class="project-card spotlight-card" data-category="fullstack" data-cursor="Open Repo ↗">
+            <div class="project-visual vis-1">
               <span class="tag">Full-Stack Business Management Application</span>
               <span class="project-status">Development Project</span>
+              <a class="project-hover-pill" href="https://github.com/Waziraman/Wazir-Hardware-Store" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>
             </div>
-            <h3>Wazir's Hardware Store Management System</h3>
-            <p>A responsive store-management application designed to digitize hardware store operations.</p>
-            <p class="project-features">
-              <strong>Key Features:</strong> Product and inventory management, customer and supplier records, sales, purchases, payments, authentication and management dashboard.
-            </p>
-            <ul class="tech-list">
-              <li>React</li>
-              <li>FastAPI</li>
-              <li>SQLAlchemy</li>
-              <li>PostgreSQL</li>
-              <li>Alembic</li>
-              <li>Docker</li>
-              <li>Tailwind CSS</li>
-              <li>DaisyUI</li>
-            </ul>
-            <div class="project-footer">
-              <a class="project-link" href="https://github.com/Waziraman/Wazir-Hardware-Store" target="_blank" rel="noopener noreferrer">
-                View on GitHub &rarr;
-              </a>
+            <div class="project-body">
+              <h3>Wazir's Hardware Store Management System</h3>
+              <p>A responsive store-management application designed to digitize hardware store operations.</p>
+              <div class="read-more-content" id="proj-more-1">
+                <div>
+                  <p class="project-features">
+                    <strong>Key Features:</strong> Product and inventory management, customer and supplier records, sales, purchases, payments, authentication and management dashboard.
+                  </p>
+                </div>
+              </div>
+              <button type="button" class="read-more-btn" data-target="proj-more-1" data-tip="See full details ✨" aria-expanded="false">Read More ↓</button>
+              <ul class="tech-list">
+                <li>React</li>
+                <li>FastAPI</li>
+                <li>SQLAlchemy</li>
+                <li>PostgreSQL</li>
+                <li>Alembic</li>
+                <li>Docker</li>
+                <li>Tailwind CSS</li>
+                <li>DaisyUI</li>
+              </ul>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/Waziraman/Wazir-Hardware-Store" target="_blank" rel="noopener noreferrer" data-tip="Check source code 💻">
+                  View on GitHub &rarr;
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 2 -->
-          <article class="project-card">
-            <div class="project-top">
+          <article class="project-card spotlight-card" data-category="fullstack" data-cursor="Open Repo ↗">
+            <div class="project-visual vis-2">
               <span class="tag">Backend &amp; Web Application Development</span>
               <span class="project-status">Development Project</span>
+              <a class="project-hover-pill" href="https://github.com/Waziraman/Noor-Foods-API" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>
             </div>
-            <h3>Noor Foods Management System</h3>
-            <p>A business management application for handling food business operations.</p>
-            <p class="project-features">
-              <strong>Key Features:</strong> Product management, category management, order management, database integration and API development.
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>FastAPI</li>
-              <li>PostgreSQL</li>
-              <li>JavaScript</li>
-              <li>Tailwind CSS</li>
-              <li>DaisyUI</li>
-            </ul>
-            <div class="project-footer">
-              <a class="project-link" href="https://github.com/Waziraman/Noor-Foods-API" target="_blank" rel="noopener noreferrer">
-                View on GitHub &rarr;
-              </a>
+            <div class="project-body">
+              <h3>Noor Foods Management System</h3>
+              <p>A business management application for handling food business operations.</p>
+              <div class="read-more-content" id="proj-more-2">
+                <div>
+                  <p class="project-features">
+                    <strong>Key Features:</strong> Product management, category management, order management, database integration and API development.
+                  </p>
+                </div>
+              </div>
+              <button type="button" class="read-more-btn" data-target="proj-more-2" data-tip="See full details ✨" aria-expanded="false">Read More ↓</button>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>JavaScript</li>
+                <li>Tailwind CSS</li>
+                <li>DaisyUI</li>
+              </ul>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/Waziraman/Noor-Foods-API" target="_blank" rel="noopener noreferrer" data-tip="Check source code 💻">
+                  View on GitHub &rarr;
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 3 -->
-          <article class="project-card">
-            <div class="project-top">
+          <article class="project-card spotlight-card" data-category="ai" data-cursor="Open Repo ↗">
+            <div class="project-visual vis-3">
               <span class="tag">Final Year Project / Deep Learning</span>
               <span class="project-status">Academic Project</span>
+              <a class="project-hover-pill" href="https://github.com/Waziraman/Brain-Tumor-Detection" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>
             </div>
-            <h3>Brain Tumor Detection Using Deep Learning</h3>
-            <p>A web-based application that classifies brain MRI images using a CNN model.</p>
-            <p class="project-features">
-              <strong>Key Features:</strong> MRI image upload, image classification, prediction and probability display.
-            </p>
-            <p class="project-credits">
-              <strong>Team:</strong> Javeria Jalal &amp; Nasir Ullah Baig<br>
-              <strong>Supervisor:</strong> Dr. Muhammad Nawaz
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>TensorFlow</li>
-              <li>Keras</li>
-              <li>CNN</li>
-              <li>Flask</li>
-              <li>OpenCV</li>
-            </ul>
-            <div class="project-footer">
-              <a class="project-link" href="https://github.com/Waziraman/Brain-Tumor-Detection" target="_blank" rel="noopener noreferrer">
-                View on GitHub &rarr;
-              </a>
+            <div class="project-body">
+              <h3>Brain Tumor Detection Using Deep Learning</h3>
+              <p>A web-based application that classifies brain MRI images using a CNN model.</p>
+              <div class="read-more-content" id="proj-more-3">
+                <div>
+                  <p class="project-features">
+                    <strong>Key Features:</strong> MRI image upload, image classification, prediction and probability display.
+                  </p>
+                  <p class="project-credits">
+                    <strong>Team:</strong> Javeria Jalal &amp; Nasir Ullah Baig<br>
+                    <strong>Supervisor:</strong> Dr. Muhammad Nawaz
+                  </p>
+                </div>
+              </div>
+              <button type="button" class="read-more-btn" data-target="proj-more-3" data-tip="See full details ✨" aria-expanded="false">Read More ↓</button>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>TensorFlow</li>
+                <li>Keras</li>
+                <li>CNN</li>
+                <li>Flask</li>
+                <li>OpenCV</li>
+              </ul>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/Waziraman/Brain-Tumor-Detection" target="_blank" rel="noopener noreferrer" data-tip="Check source code 💻">
+                  View on GitHub &rarr;
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 4 -->
-          <article class="project-card">
-            <div class="project-top">
+          <article class="project-card spotlight-card" data-category="data" data-cursor="Open Repo ↗">
+            <div class="project-visual vis-4">
               <span class="tag">Data Analysis &amp; Visualization</span>
+              <a class="project-hover-pill" href="https://github.com/Waziraman/brain-tumor-data-visualization" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>
             </div>
-            <h3>Brain Tumor Data Visualization</h3>
-            <p>An interactive data visualization project exploring brain tumor datasets and patient information.</p>
-            <p class="project-features">
-              <strong>Key Features:</strong> Interactive histograms, box plots, tumor distribution analysis and animated charts.
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>Pandas</li>
-              <li>NumPy</li>
-              <li>Plotly</li>
-            </ul>
-            <div class="project-footer">
-              <a class="project-link" href="https://github.com/Waziraman/brain-tumor-data-visualization" target="_blank" rel="noopener noreferrer">
-                View on GitHub &rarr;
-              </a>
+            <div class="project-body">
+              <h3>Brain Tumor Data Visualization</h3>
+              <p>An interactive data visualization project exploring brain tumor datasets and patient information.</p>
+              <div class="read-more-content" id="proj-more-4">
+                <div>
+                  <p class="project-features">
+                    <strong>Key Features:</strong> Interactive histograms, box plots, tumor distribution analysis and animated charts.
+                  </p>
+                </div>
+              </div>
+              <button type="button" class="read-more-btn" data-target="proj-more-4" data-tip="See full details ✨" aria-expanded="false">Read More ↓</button>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>NumPy</li>
+                <li>Plotly</li>
+              </ul>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/Waziraman/brain-tumor-data-visualization" target="_blank" rel="noopener noreferrer" data-tip="Check source code 💻">
+                  View on GitHub &rarr;
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 5 -->
-          <article class="project-card">
-            <div class="project-top">
+          <article class="project-card spotlight-card" data-category="ai" data-cursor="Open Repo ↗">
+            <div class="project-visual vis-5">
               <span class="tag">Machine Learning</span>
+              <a class="project-hover-pill" href="https://github.com/Waziraman/Drug-Classification-using-machine-learning" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>
             </div>
-            <h3>Drug Classification Using Machine Learning</h3>
-            <p>A classification project using a drug dataset.</p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>Jupyter Notebook</li>
-              <li>Machine Learning</li>
-            </ul>
-            <div class="project-footer">
-              <a class="project-link" href="https://github.com/Waziraman/Drug-Classification-using-machine-learning" target="_blank" rel="noopener noreferrer">
-                View on GitHub &rarr;
-              </a>
+            <div class="project-body">
+              <h3>Drug Classification Using Machine Learning</h3>
+              <p>A classification project using a drug dataset.</p>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>Jupyter Notebook</li>
+                <li>Machine Learning</li>
+              </ul>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/Waziraman/Drug-Classification-using-machine-learning" target="_blank" rel="noopener noreferrer" data-tip="Check source code 💻">
+                  View on GitHub &rarr;
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 6 -->
-          <article class="project-card">
-            <div class="project-top">
+          <article class="project-card spotlight-card" data-category="ai" data-cursor="Open Repo ↗">
+            <div class="project-visual vis-6">
               <span class="tag">Machine Learning</span>
+              <a class="project-hover-pill" href="https://github.com/Waziraman/titanic-survival-prediction" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>
             </div>
-            <h3>Titanic Survival Prediction</h3>
-            <p>A machine learning project predicting passenger survival using Titanic passenger information.</p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>Jupyter Notebook</li>
-              <li>Machine Learning</li>
-            </ul>
-            <div class="project-footer">
-              <a class="project-link" href="https://github.com/Waziraman/titanic-survival-prediction" target="_blank" rel="noopener noreferrer">
-                View on GitHub &rarr;
-              </a>
+            <div class="project-body">
+              <h3>Titanic Survival Prediction</h3>
+              <p>A machine learning project predicting passenger survival using Titanic passenger information.</p>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>Jupyter Notebook</li>
+                <li>Machine Learning</li>
+              </ul>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/Waziraman/titanic-survival-prediction" target="_blank" rel="noopener noreferrer" data-tip="Check source code 💻">
+                  View on GitHub &rarr;
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -435,8 +499,7 @@
         <h2>Hands-on training &amp; programs</h2>
 
         <div class="timeline">
-          <article class="timeline-item">
-            <span class="dot"></span>
+          <article class="timeline-item spotlight-card">
             <div class="timeline-head">
               <h3>Forward Deployed Engineering Training</h3>
               <span class="status-badge">Currently In Progress</span>
@@ -445,8 +508,7 @@
             <p class="meta-sub">Program: Forward Deployed Engineering (FDE) · Duration: 3 Months</p>
           </article>
 
-          <article class="timeline-item">
-            <span class="dot"></span>
+          <article class="timeline-item spotlight-card">
             <div class="timeline-head">
               <h3>Network Administrator Course</h3>
               <span class="status-badge status-done">Completed · 2024</span>
@@ -465,8 +527,7 @@
         <h2>Academic qualifications</h2>
 
         <div class="timeline">
-          <article class="timeline-item">
-            <span class="dot"></span>
+          <article class="timeline-item spotlight-card">
             <div class="timeline-head">
               <h3>BS Computer Science</h3>
               <span class="status-badge status-done">Graduated 2025</span>
@@ -475,8 +536,7 @@
             <p class="meta-sub">Bachelor's Degree · 2021 – 2025</p>
           </article>
 
-          <article class="timeline-item">
-            <span class="dot"></span>
+          <article class="timeline-item spotlight-card">
             <div class="timeline-head">
               <h3>ICS (Intermediate)</h3>
               <span class="status-badge status-done">2018 – 2020</span>
@@ -484,8 +544,7 @@
             <p class="meta">APS&amp;CS Rawat, Islamabad</p>
           </article>
 
-          <article class="timeline-item">
-            <span class="dot"></span>
+          <article class="timeline-item spotlight-card">
             <div class="timeline-head">
               <h3>Matriculation</h3>
               <span class="status-badge status-done">Completed 2018</span>
@@ -503,7 +562,7 @@
           <p class="eyebrow">06 · About Me</p>
           <h2>Building practical digital solutions with code &amp; AI</h2>
 
-          <div class="info-card">
+          <div class="info-card spotlight-card">
             <div class="info-row">
               <span class="info-label">Professional Title</span>
               <span class="info-value">Forward Deployed Engineer | Full Stack Developer</span>
@@ -527,41 +586,46 @@
           </div>
         </div>
 
-        <div class="about-text">
+        <div class="about-text spotlight-card">
           <p>
             I am a Computer Science graduate and Forward Deployed Engineer passionate about building practical digital solutions that solve real-world problems. I combine software development skills with an interest in Artificial Intelligence to transform ideas into functional, user-focused applications.
           </p>
-          <p>
-            I develop portfolio websites, business websites, and full-stack web applications, with experience in frontend development, backend APIs, database integration, and modern web technologies. My technical toolkit includes Python, FastAPI, JavaScript, PostgreSQL, HTML, CSS, Tailwind CSS, and DaisyUI.
-          </p>
-          <p>
-            Beyond web development, I am exploring Agentic AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and AI-powered automation. I enjoy working on projects that connect software engineering with emerging AI technologies.
-          </p>
-          <p>
-            My approach is practical and solution-oriented: understand the problem, design an effective solution, build it, and continuously improve it. I am committed to growing as an engineer while creating reliable, useful, and meaningful digital products.
-          </p>
+          <div class="read-more-content" id="aboutMore">
+            <div>
+              <p>
+                I develop portfolio websites, business websites, and full-stack web applications, with experience in frontend development, backend APIs, database integration, and modern web technologies. My technical toolkit includes Python, FastAPI, JavaScript, PostgreSQL, HTML, CSS, Tailwind CSS, and DaisyUI.
+              </p>
+              <p>
+                Beyond web development, I am exploring Agentic AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and AI-powered automation. I enjoy working on projects that connect software engineering with emerging AI technologies.
+              </p>
+              <p>
+                My approach is practical and solution-oriented: understand the problem, design an effective solution, build it, and continuously improve it. I am committed to growing as an engineer while creating reliable, useful, and meaningful digital products.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="read-more-btn" data-target="aboutMore" data-tip="Read my story 📖" aria-expanded="false">Read More ↓</button>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
     <section id="contact" class="section reveal">
-      <div class="container contact-box">
+      <div class="container contact-box spotlight-card">
         <p class="eyebrow">07 · Contact &amp; Links</p>
         <h2>Let's build something together</h2>
         <p class="contact-lead">Open to opportunities, freelance projects, collaborations, and conversations about software engineering and AI.</p>
 
         <div class="email-copy-box">
           <span class="email-address">✉️ waziraman321@gmail.com</span>
-          <button type="button" class="copy-btn" id="copyEmailBtn" data-email="waziraman321@gmail.com" aria-label="Copy email address">
+          <button type="button" class="copy-btn" id="copyEmailBtn" data-email="waziraman321@gmail.com" data-tip="One-click copy 📋" aria-label="Copy email address">
             📋 Copy Email
           </button>
         </div>
 
         <div class="contact-links">
-          <a class="contact-pill" href="https://wa.me/923459811716" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-          <a class="contact-pill" href="https://www.linkedin.com/in/wazir-aman/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
-          <a class="contact-pill" href="https://github.com/Waziraman" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
+          <a class="contact-pill magnetic" href="https://wa.me/923459811716" target="_blank" rel="noopener noreferrer" data-tip="Chat directly 💬">💬 WhatsApp</a>
+          <a class="contact-pill magnetic" href="https://www.linkedin.com/in/wazir-aman/" target="_blank" rel="noopener noreferrer" data-tip="Let's network 💼">💼 LinkedIn</a>
+          <a class="contact-pill magnetic" href="https://github.com/Waziraman" target="_blank" rel="noopener noreferrer" data-tip="Explore my code 🚀">🐙 GitHub</a>
         </div>
 
         <p class="location">📍 Islamabad, Pakistan · Hometown: Upper Chitral, Khyber Pakhtunkhwa, Pakistan</p>
@@ -570,21 +634,76 @@
 
   </main>
 
+  <!-- Branda-Inspired Floating Bottom Quick Dock -->
+  <div class="floating-dock-wrap" aria-label="Quick navigation dock">
+    <div class="dock-popover" id="dockPopover" role="dialog" aria-label="Quick jump menu">
+      <p class="dock-pop-title">Quick Jump</p>
+      <div class="dock-pop-grid">
+        <a class="dock-pop-item" href="#services">✨ Services</a>
+        <a class="dock-pop-item" href="#skills">⚡ Skills</a>
+        <a class="dock-pop-item" href="#projects">🚀 Projects</a>
+        <a class="dock-pop-item" href="#experience">🧭 Experience</a>
+        <a class="dock-pop-item" href="#education">🎓 Education</a>
+        <a class="dock-pop-item" href="#about">👤 About Me</a>
+      </div>
+    </div>
+
+    <div class="floating-dock" id="floatingDock">
+      <button type="button" class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPopover">
+        <span>✦</span> Explore
+      </button>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <a class="dock-pill" href="#projects">Projects</a>
+      <a class="dock-pill" href="#services">Services</a>
+      <a class="dock-cta" href="#contact" data-tip="Start a project ✨">Contact ↗</a>
+    </div>
+  </div>
+
   <footer class="footer">
     <p>&copy; 2026 Wazir Aman. All rights reserved.</p>
-    <a href="#home" class="back-top" aria-label="Back to top">↑</a>
+    <a href="#home" class="back-top magnetic" aria-label="Back to top" data-tip="Back to top ↑">↑</a>
   </footer>
 
   <script>
+    // Theme toggle (Dark / White)
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(mode) {
+      const isLight = mode === 'light';
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      if (themeIcon) themeIcon.textContent = isLight ? '🌙' : '☀️';
+      if (themeToggle) {
+        themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+        themeToggle.setAttribute('data-tip', isLight ? 'Dark theme 🌙' : 'Light theme ☀️');
+      }
+      if (themeMeta) themeMeta.setAttribute('content', isLight ? '#ffffff' : '#181a24');
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light') applyTheme('light');
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem('portfolio-theme', next); } catch (_) {}
+      });
+    }
+
     // Mobile menu
     const toggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+    const navAnchors = Array.from(navLinks.querySelectorAll('a'));
+    const navIndicator = document.getElementById('navIndicator');
+
     toggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       toggle.classList.toggle('active', open);
       toggle.setAttribute('aria-expanded', open);
     });
-    navLinks.querySelectorAll('a').forEach(link =>
+    navAnchors.forEach(link =>
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
         toggle.classList.remove('active');
@@ -592,16 +711,75 @@
       })
     );
 
-    // Navbar style and progress bar on scroll
+    // Kinetic interactive characters for hero display title
+    const heroTitle = document.getElementById('heroTitle');
+    if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const wrapText = (node) => {
+        const frag = document.createDocumentFragment();
+        for (const ch of node.textContent) {
+          const span = document.createElement('span');
+          span.setAttribute('aria-hidden', 'true');
+          if (ch === ' ') {
+            span.className = 'kinetic-space';
+            span.innerHTML = '&nbsp;';
+          } else {
+            span.className = 'kinetic-char';
+            span.textContent = ch;
+          }
+          frag.appendChild(span);
+        }
+        return frag;
+      };
+      Array.from(heroTitle.childNodes).forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          child.replaceWith(wrapText(child));
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          const inner = wrapText(child);
+          child.textContent = '';
+          child.appendChild(inner);
+        }
+      });
+    }
+
+    // Branda-style sliding active pill in navbar
+    function moveNavIndicator(activeLink) {
+      if (!activeLink || !navIndicator || window.innerWidth <= 820) return;
+      navIndicator.style.width = activeLink.offsetWidth + 'px';
+      navIndicator.style.transform = `translateX(${activeLink.offsetLeft - 5}px)`;
+      navIndicator.style.opacity = '1';
+    }
+
+    const sectionIds = ['home', 'services', 'skills', 'projects', 'experience', 'education', 'about', 'contact'];
+    const sectionEls = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 180;
+      let currentId = 'home';
+      for (const sec of sectionEls) {
+        if (sec.offsetTop <= scrollPos) currentId = sec.id;
+      }
+      const activeLink = navAnchors.find(a => a.getAttribute('href') === '#' + currentId);
+      navAnchors.forEach(a => a.classList.toggle('active', a === activeLink));
+      moveNavIndicator(activeLink);
+    }
+
+    window.addEventListener('resize', () => moveNavIndicator(navLinks.querySelector('a.active')));
+    window.addEventListener('load', updateActiveNav);
+
+    // Navbar style, progress bar, and floating dock on scroll
     const navbar = document.getElementById('navbar');
     const progress = document.getElementById('progress');
+    const floatingDock = document.getElementById('floatingDock');
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 40);
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+      if (floatingDock) floatingDock.classList.toggle('visible', window.scrollY > 340);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = max > 0 ? (window.scrollY / max) * 100 + '%' : '0%';
+      updateActiveNav();
     }, { passive: true });
+    updateActiveNav();
 
-    // Reveal sections when they enter the screen
+    // Spring reveal sections when they enter the screen
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -610,20 +788,122 @@
         }
       });
     }, { threshold: 0.05 });
-    document.querySelectorAll('.reveal, .timeline-item, .project-card, .skill-grid li, .skill-category, .service-card')
+    document.querySelectorAll('.reveal, .timeline-item, .project-card, .skill-category, .service-card')
       .forEach((el, i) => {
-        el.style.setProperty('--delay', (i % 4) * 0.1 + 's');
+        el.style.setProperty('--delay', (i % 4) * 0.08 + 's');
         io.observe(el);
       });
 
-    // Soft glow that follows the cursor (desktop only)
+    // Interactive Project Filter Tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('#projectGrid .project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', isActive);
+        });
+        let visibleIndex = 0;
+        projectCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          if (match) {
+            card.classList.remove('is-hidden', 'in-view');
+            card.style.setProperty('--delay', (visibleIndex % 4) * 0.06 + 's');
+            visibleIndex++;
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => card.classList.add('in-view'));
+            });
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+      });
+    });
+
+    // Floating Dock Spring Popover
+    const dockToggle = document.getElementById('dockToggle');
+    const dockPopover = document.getElementById('dockPopover');
+    if (dockToggle && dockPopover) {
+      dockToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = dockPopover.classList.toggle('open');
+        dockToggle.setAttribute('aria-expanded', open);
+      });
+      dockPopover.querySelectorAll('a').forEach(a =>
+        a.addEventListener('click', () => {
+          dockPopover.classList.remove('open');
+          dockToggle.setAttribute('aria-expanded', false);
+        })
+      );
+      document.addEventListener('click', (e) => {
+        if (!dockPopover.contains(e.target) && !dockToggle.contains(e.target)) {
+          dockPopover.classList.remove('open');
+          dockToggle.setAttribute('aria-expanded', false);
+        }
+      });
+    }
+
+    // Read More / Show Less toggles
+    document.querySelectorAll('.read-more-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (!target) return;
+        const expanded = target.classList.toggle('expanded');
+        btn.setAttribute('aria-expanded', expanded);
+        btn.textContent = expanded ? 'Show Less ↑' : 'Read More ↓';
+      });
+    });
+
+    // Desktop-only ambient cursor glow, spotlight sheen, magnetic buttons & hero parallax
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const glow = document.querySelector('.cursor-glow');
-    if (window.matchMedia('(pointer: fine)').matches) {
+
+    if (finePointer && !reducedMotion) {
       window.addEventListener('mousemove', e => {
-        glow.style.transform = `translate(${e.clientX - 200}px, ${e.clientY - 200}px)`;
+        glow.style.transform = `translate(${e.clientX - 210}px, ${e.clientY - 210}px)`;
       }, { passive: true });
+
+      // Radial cursor spotlight across studio cards
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+
+      // Subtle magnetic pull on key interactive controls
+      document.querySelectorAll('.magnetic').forEach(el => {
+        el.addEventListener('mousemove', e => {
+          const rect = el.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+          el.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = '';
+        });
+      });
+
+      // Subtle mouse parallax on hero background frame
+      const heroFrame = document.getElementById('heroFrame');
+      const heroSlides = document.getElementById('heroSlides');
+      if (heroFrame && heroSlides) {
+        heroFrame.addEventListener('mousemove', e => {
+          const rect = heroFrame.getBoundingClientRect();
+          const rx = ((e.clientX - rect.left) / rect.width - 0.5) * -14;
+          const ry = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+          heroSlides.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        }, { passive: true });
+        heroFrame.addEventListener('mouseleave', () => {
+          heroSlides.style.transform = 'translate3d(0, 0, 0)';
+        });
+      }
     } else {
-      glow.style.display = 'none';
+      if (glow) glow.style.display = 'none';
     }
 
     // Copy email button
