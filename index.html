@@ -698,18 +698,27 @@
     const navAnchors = Array.from(navLinks.querySelectorAll('a'));
     const navIndicator = document.getElementById('navIndicator');
 
-    toggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
+    function setMenuOpen(open) {
+      navLinks.classList.toggle('open', open);
       toggle.classList.toggle('active', open);
       toggle.setAttribute('aria-expanded', open);
+      document.body.classList.toggle('menu-open', open);
+    }
+
+    toggle.addEventListener('click', () => {
+      setMenuOpen(!navLinks.classList.contains('open'));
     });
     navAnchors.forEach(link =>
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        toggle.classList.remove('active');
-        toggle.setAttribute('aria-expanded', false);
-      })
+      link.addEventListener('click', () => setMenuOpen(false))
     );
+    navLinks.addEventListener('click', (e) => {
+      if (e.target === navLinks) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenuOpen(false);
+      }
+    });
 
     // Kinetic interactive characters for hero display title
     const heroTitle = document.getElementById('heroTitle');
@@ -743,7 +752,7 @@
 
     // Branda-style sliding active pill in navbar
     function moveNavIndicator(activeLink) {
-      if (!activeLink || !navIndicator || window.innerWidth <= 820) return;
+      if (!activeLink || !navIndicator || window.innerWidth <= 960) return;
       navIndicator.style.width = activeLink.offsetWidth + 'px';
       navIndicator.style.transform = `translateX(${activeLink.offsetLeft - 5}px)`;
       navIndicator.style.opacity = '1';
@@ -763,7 +772,12 @@
       moveNavIndicator(activeLink);
     }
 
-    window.addEventListener('resize', () => moveNavIndicator(navLinks.querySelector('a.active')));
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && navLinks.classList.contains('open')) {
+        setMenuOpen(false);
+      }
+      moveNavIndicator(navLinks.querySelector('a.active'));
+    });
     window.addEventListener('load', updateActiveNav);
 
     // Navbar style, progress bar, and floating dock on scroll
